@@ -1,130 +1,78 @@
-# Social Media Advertising Dashboard
+<div align="center">
 
-## Description
-This repository contains a **comprehensive Power BI dashboard** for analyzing social media advertising campaigns. It includes data cleaning with Python, exploratory visualizations, and a multi-page Power BI dashboard focusing on campaign performance, audience engagement, and channel effectiveness. The dashboard is designed to analyze campaign performance, audience engagement, and channel effectiveness based on data from January 2022 to December 2022. It provides actionable insights for marketers, analysts, and decision-makers to optimize advertising strategies.
+# Social Media Advertising Analytics
 
-## Features
+**A Python notebook and Power BI report for exploring campaign, channel, audience, and conversion performance.**
 
-### 1. Data Cleaning Using Python
-- Cleaned the dataset with Python (`pandas`, `numpy`).
-- Key steps:
-  - Filled missing ROI values with the mean.
-  - Converted `Acquisition_Cost` to a numeric format.
-  - Created a new feature: `Total_Spend` (Clicks × Acquisition_Cost).
-  - Converted the `Date` column to datetime format.
-  - Exported cleaned data for Power BI integration.
+![Power BI](https://img.shields.io/badge/Power%20BI-Report-F2C811?style=for-the-badge&logo=powerbi&logoColor=111111)
+![Python](https://img.shields.io/badge/Python-EDA-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Preparation-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![License](https://img.shields.io/github/license/Sohila-Khaled-Abbas/Social-Media-Advertising-Dashboard?style=for-the-badge)
 
----
+[Power BI report](PowerBI/Social_Media_Advertising.pbix) · [Python notebook](PythonScripts/Data_Cleaning_and_Exploration.ipynb) · [Screenshots](Screenshots/)
 
-### 2. Power BI Dashboard
-#### 1. **Campaign Overview**
-- **Key Visualizations:**
-  - **Total Campaigns:** 300,000 campaigns analyzed.
-  - **Total Acquisition Cost:** $2.3 billion.
-  - **Top Segment:** Health.
-  - **ROI Trend:** Average ROI of 3.18, with trends from January 2022 to December 2022.
-  - **Top 5 Companies by ROI:** Attire Artistry, Balance Beam, Culinary Quest, Space Spruce, and Style Sphere.
-  - **Campaign Distribution by Customer Segment:** Health (19.98%), Home (20.03%), Food (19.98%), Fashion (20.02%), Technology (20.02%).
-
-![Campaign Overview](Screenshots/campaign_overview.png)
+</div>
 
 ---
 
-#### 2. **Campaign Performance Analysis**
-- **Key Visualizations:**
-  - **Total Clicks:** 5 billion.
-  - **Total Impressions:** 17 billion.
-  - **Total Conversions:** 436.01 million.
-  - **Top Spender:** Space Spruce ($1.15 trillion).
-  - **Distribution of Campaign Goals:** Brand Awareness (75,248 campaigns), Increase Sales, Market Expansion, Product Launch.
-  - **ROI by Company:** Attire Artistry had the highest ROI (323.46%).
+## Project overview
 
-![Campaign Performance](Screenshots/campaign_performance.png)
+This project explores a social-media advertising dataset through an initial Python data-preparation notebook and a Power BI report. The analytical focus is campaign performance, channel comparisons, audience segments, conversion rate, and return on investment.
 
----
+## Report views
 
-#### 3. **Audience Segmentation and Engagement**
-- **Key Visualizations:**
-  - **Total Target Audience Reached:** 300,000.
-  - **Most Popular Campaign Goal:** Brand Awareness.
-  - **Location with Highest ROI:** New York.
-  - **Average Engagement Score:** 4.37.
-  - **Engagement Score Over Months:** Peaked from December 2022 to January 2022 (10.00).
-  - **Target Audience by Campaign Goal:** Women 18-24 (33.6%), Men 25-34 (23.8%), Women 25-34 (23.8%).
+| View | Analytical focus |
+| --- | --- |
+| Campaign overview | Summary of the campaign records and headline measures |
+| Campaign performance | Compare campaign-level metrics |
+| Channel performance | Explore differences across advertising channels |
+| Audience segmentation | Review audience and demographic patterns |
 
-![Audience Segmentation](Screenshots/audience_segmentation.png)
+## Python workflow
 
----
+The notebook currently performs the following steps:
 
-#### 4. **Channel Performance Comparison**
-- **Key Visualizations:**
-  - **Total Impressions:** 17 billion (Facebook: 4.4 billion, Instagram: 3.0 billion, Twitter: 2.0 billion, Pinterest: 1.58 billion).
-  - **Total Clicks:** 5 billion (Facebook: 1.52 billion, Instagram: 1.52 billion, Twitter: 1.52 billion, Pinterest: 0.85 billion).
-  - **Total Conversions:** 436.01 million.
-  - **Total Spend Across Channels:** $55 trillion.
-  - **Top Performer:** Facebook (1.52 billion clicks).
+1. Load a local CSV file named Social_Media_Advertising.csv.
+2. Inspect rows, column types, and missing values.
+3. Convert the acquisition-cost field from formatted currency text to numeric.
+4. Parse the campaign date and convert ROI to a numeric value.
+5. Create an additional Total_Spend field for exploration.
+6. Plot ROI distributions, campaign counts, and conversion-rate comparisons.
+7. Export a cleaned CSV for use in the report workflow.
 
-![Channel Performance](Screenshots/channel_performance.png)
+**Metric definition check:** the notebook derives Total_Spend by multiplying Acquisition_Cost by Clicks. Confirm what Acquisition_Cost represents in the original dataset before interpreting this derived column as actual advertising spend. It should not be treated as a validated financial measure without that definition check.
 
----
+## Repository contents
 
-## Files Included
-- **Dashboard.pbix:** Power BI file with the full dashboard.
-- **Dataset.csv:** Cleaned data source used in the dashboard.
-- **Documentation.md:** Step-by-step guide on how to use and customize the dashboard.
+| Path | Description |
+| --- | --- |
+| PowerBI/Social_Media_Advertising.pbix | Power BI report |
+| PythonScripts/Data_Cleaning_and_Exploration.ipynb | Data inspection and preparation notebook |
+| Screenshots/ | Dashboard screenshots |
+| README.md | Project documentation |
 
-## How to Use
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/sohilakhaledabbas/social-media-advertising-dashboard.git
-   ```
-2. Open the `Dashboard.pbix` file in Power BI Desktop.
-3. Explore the pages and interact with the visualizations.
+## Dataset setup
 
-## Insights Derived
-- Campaign ROI analysis by company.
-- Audience engagement trends over time.
-- Channel effectiveness comparison.
-- Geographical distribution of campaign performance.
+The source CSV is not committed in this repository. Place the dataset file in the repository root using the exact name Social_Media_Advertising.csv before running the notebook.
 
-## Tools & Technologies
-- Python: pandas, numpy, matplotlib, seaborn
-- Power BI: Interactive dashboard design
-- Dataset: [Social Media Advertising Dataset on Kaggle](https://www.kaggle.com/datasets/jsonk11/social-media-advertising-dataset/data)
+The notebook was prepared against a campaign dataset described as covering 2022. Confirm the dataset version and its field definitions before comparing results with other sources.
 
----
+## Run the notebook
 
-## Python Code for Data Cleaning
-```python
-# Import necessary libraries
-import pandas as pd
-import numpy as np
+Install the notebook dependencies in a Python environment:
 
-# Load the dataset
-file_path = r"Social_Media_Advertising.csv"
-df = pd.read_csv(file_path)
+    python -m pip install pandas numpy matplotlib seaborn jupyter
 
-# Data Cleaning
-df['ROI'].fillna(df['ROI'].mean(), inplace=True)
-df['Acquisition_Cost'] = df['Acquisition_Cost'].replace('[\$,]', '', regex=True).astype(float)
-df['Date'] = pd.to_datetime(df['Date'])
-df['Total_Spend'] = df['Acquisition_Cost'] * df['Clicks']
+Launch Jupyter from the repository root and open the notebook in PythonScripts. The relative CSV path will then resolve to the root-level dataset file.
 
-# Save the cleaned dataset
-df.to_csv("Social_Media_Advertising_Cleaned.csv", index=False)
-```
----
-## Feedback
+## Open the Power BI report
 
-If you have any suggestions or feedback, feel free to open an issue or connect with me on [LinkedIn](www.linkedin.com/in/sohilakhaledabbas).
+Open PowerBI/Social_Media_Advertising.pbix in Power BI Desktop. Refresh or reconfigure the source connection if the report requests a data file path.
 
----
+## Interpretation notes
 
-## Future Enhancements
-- Integration with live data sources.
-- Advanced machine learning insights using Python/R integration.
-- Adding more custom visuals for deeper analysis.
----
+This is a portfolio analytics exercise. The metrics describe the selected dataset and the calculations implemented in the notebook/report; they do not represent verified performance for a real advertiser. Validate the source schema, currency, attribution window, and definitions of acquisition cost, spend, ROI, and conversion before using results for business decisions.
+
 ## License
-This project is licensed under the MIT License. See the `LICENSE` file for details.
 
+See the LICENSE file for the repository's license terms.
